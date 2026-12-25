@@ -1,0 +1,15 @@
+# Run the app on your laptop for testing:
+#   docker compose up --build -d
+#   open http://localhost:8080
+services:
+  backend:
+    build: ./backend          # build image from backend/Dockerfile
+    environment:
+      APP_ENV: local
+
+  frontend:
+    build: ./frontend         # build image from frontend/Dockerfile
+    ports:
+      - "8080:8080"           # laptop port : container port
+    depends_on:
+      - backend               # start backend first

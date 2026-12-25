@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DevOps Demo App</title>
+</head>
+<body style="font-family: sans-serif; text-align: center; margin-top: 80px;">
+  <h1>DevOps Demo App</h1>
+  <p id="message">Calling backend...</p>
+  <p>Environment: <b id="env">-</b></p>
+  <p>Version: <b id="version">-</b></p>
+  <p>Backend pod: <b id="pod">-</b></p>
+
+  <script>
+    // Ask the backend for data and show it on the page
+    fetch("/api/hello")
+      .then(response => response.json())
+      .then(data => {
+        document.getElementById("message").innerText = data.message;
+        document.getElementById("env").innerText = data.env;
+        document.getElementById("version").innerText = data.version;
+        document.getElementById("pod").innerText = data.pod;
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+server {
+    listen 8080;
+
+    # Show the web page
+    location / {
+        root /usr/share/nginx/html;
+    }
+
+    # Send /api/ requests to the backend
+    # BACKEND_URL is filled in from an environment variable when nginx starts
+    location /api/ {
+        proxy_pass ${BACKEND_URL};
+    }
+}
