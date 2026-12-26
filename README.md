@@ -13,6 +13,7 @@ Full environment setup guide: [devops-infra](https://github.com/Luchhen/devops-i
 | `frontend/index.html` | Web page that calls `/api/hello` and shows the result |
 | `frontend/default.conf.template` | nginx config: shows the page and sends `/api/` to the backend |
 | `frontend/Dockerfile` | Builds the frontend image: unprivileged nginx on port 8080 |
+| `.github/workflows/ci-cd.yml` | CI/CD pipeline: picks staging or production from the branch, builds and pushes both images to Docker Hub, updates the image tag in the GitOps repo |
 | `docker-compose.yml` | Runs both containers locally for a quick test |
 | `.gitignore` | Files git must not commit (Python cache, `.env`) |
 
@@ -23,3 +24,19 @@ docker compose up --build -d
 curl -s localhost:8080/api/hello
 ```
 Open http://localhost:8080
+
+## CI/CD
+
+| Branch | Environment |
+| --- | --- |
+| `develop` or `staging` | staging |
+| `main` or `prod` | production |
+
+Both GitHub Environments use the same names:
+
+| Name | Type | Value |
+| --- | --- | --- |
+| `DOCKERHUB_USERNAME` | variable | Docker Hub account |
+| `GITOPS_REPO` | variable | `Luchhen/devops-gitops` |
+| `DOCKERHUB_TOKEN` | secret | Docker Hub access token |
+| `GITOPS_DEPLOY_KEY` | secret | SSH key with write access to the GitOps repo |
