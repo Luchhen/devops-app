@@ -32,7 +32,7 @@ def hello():
     REQUESTS.labels("hello").inc()
     logging.info("hello page called")
     return jsonify(
-        message="Hello from the backend",
+        message="Hello from the backend - version 2",
         env=APP_ENV,
         version=APP_VERSION,
         pod=socket.gethostname(),
